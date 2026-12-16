@@ -1,4 +1,4 @@
-# video-convert-893 — testing guide
+# aws-cdk-video-convert — testing guide
 
 Last updated: 2026-10-10
 
@@ -170,7 +170,7 @@ These need the real account, a mounted disc, or a long ffmpeg encode. They stay 
 | CDK synth | `config.ts` is gitignored, so a snapshot of the template is a local check, not a CI artifact. |
 | `POST /uploads/parts` | Presigned part URLs go through the AWS signer. The other upload routes are covered with a stubbed `send`. |
 
-A live smoke script in the style of `dropbox-893` `verify.sh` fits a GET-only API. A convert here starts Fargate. Keep that for a disc you meant to convert.
+A live smoke script in the style of `aws-cdk-dropbox` `verify.sh` fits a GET-only API. A convert here starts Fargate. Keep that for a disc you meant to convert.
 
 ---
 

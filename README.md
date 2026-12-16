@@ -1,20 +1,19 @@
-# video-convert-893
+# aws-cdk-video-convert
 
-CDK add-on that converts **family DVDs and videos** with ffmpeg on Fargate and writes MP4s into the private bucket from **`cognito-s3-stack-893`**. Deploy **`dropbox-893`** first. The site opens those files from the Dropbox file list. Same pattern as **`pdf-search-893`**: ingest on the Mac or in the browser, AWS does the heavy work.
+CDK add-on that converts **family DVDs and videos** with ffmpeg on Fargate and writes MP4s into the private bucket from **`aws-cdk-cognito-s3-base`**. Deploy **`aws-cdk-dropbox`** first. The site opens those files from the Dropbox file list. Same pattern as **`aws-cdk-pdf-search`**: ingest on the Mac or in the browser, AWS does the heavy work.
 
 The physical disc still has to be read on your Mac. AWS cannot see the drive.
 
-Amplify is **not** used for this backend — run **`deploy.sh`**. **`dliv-web`** is the consumer (`VIDEO_CONVERT_API_URL`).
+Amplify is **not** used for this backend — run **`deploy.sh`**. The website is a consumer (`VIDEO_CONVERT_API_URL`).
 
 ## Repo family
 
-Full map: [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893#repo-family).
+Full map: [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base#repo-family).
 
 | Repo | How this stack uses it |
 |------|------------------------|
-| `cognito-s3-stack-893` | Existing user pool |
-| `dropbox-893` | Required. Users open the finished MP4 from the Dropbox file list. The private bucket itself comes from `cognito-s3-stack-893` |
-| `dliv-web` | Website that calls this API (`VIDEO_CONVERT_API_URL`) |
+| `aws-cdk-cognito-s3-base` | Existing user pool |
+| `aws-cdk-dropbox` | Required. Users open the finished MP4 from the Dropbox file list. The private bucket itself comes from `aws-cdk-cognito-s3-base` |
 
 ## What this deploys
 
@@ -25,7 +24,7 @@ Full map: [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893#
 - Fargate ffmpeg worker
 - CloudWatch `/ecs/{id}-video-convert`
 
-Imported only (never created or deleted): Cognito User Pool and the **private** bucket. Deploy `dropbox-893` before this stack so users can open the MP4.
+Imported only (never created or deleted): Cognito User Pool and the **private** bucket. Deploy `aws-cdk-dropbox` before this stack so users can open the MP4.
 
 ## Features
 
@@ -58,9 +57,10 @@ Set Amplify env var **`VIDEO_CONVERT_API_URL`** to `api.base_url` from `video_co
 ## Deploy
 
 ```bash
-cd backend
+git clone https://github.com/ltm893/aws-cdk-video-convert.git
+cd aws-cdk-video-convert/backend
 cp bin/config.example.ts bin/config.ts
-# set userPoolId and privateBucket. id comes from cognito-s3-stack-893/base/bin/config.ts
+# set userPoolId and privateBucket. id comes from aws-cdk-cognito-s3-base/base/bin/config.ts
 ./scripts/deploy.sh
 ```
 
@@ -72,7 +72,7 @@ Docker must be running on the deploy machine. `deploy.sh` checks that before it 
 ./scripts/ingest.sh "/Volumes/DVD Video Recording"
 ```
 
-Eject, next disc. The MP4 shows up in dliv **Dropbox → All DLIV Users → Videos**.
+Eject, next disc. The MP4 shows up in Dropbox under Videos.
 
 ## Tests
 

@@ -1,7 +1,7 @@
 {
-  "name": "video-convert-893-backend",
+  "name": "aws-cdk-video-convert",
   "version": "1.0.0",
-  "description": "video-convert-893 CDK stack — family DVD ingest and ffmpeg convert",
+  "description": "aws-cdk-video-convert CDK stack — family DVD ingest and ffmpeg convert for aws-cdk-cognito-s3-base",
   "scripts": {
     "build": "tsc",
     "deploy": "npx cdk deploy",
