@@ -1,12 +1,12 @@
-# CONTEXT.md — video-convert-893
+# CONTEXT.md — aws-cdk-video-convert
 # Last updated: 2026-10-10
 
 ## What this repo is
-Standalone add-on for cognito-s3-stack-893.
-Ingest family DVD folders into a private S3 bucket, convert them with ffmpeg on Fargate, and drop MP4s into the private bucket under `Videos/`. Deploy `dropbox-893` first. Users open the finished file from the Dropbox file list.
+Standalone add-on for aws-cdk-cognito-s3-base.
+Ingest family DVD folders into a private S3 bucket, convert them with ffmpeg on Fargate, and drop MP4s into the private bucket under `Videos/`. Deploy `aws-cdk-dropbox` first. Users open the finished file from the Dropbox file list.
 
 ## Part of the add-on family
-Full map: [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893#repo-family). This stack uses the Cognito user pool, writes MP4s into the private bucket, and needs `dropbox-893` so the site can open them. `dliv-web` calls it through `VIDEO_CONVERT_API_URL`.
+Full map: [aws-cdk-cognito-s3-base](https://github.com/ltm893/aws-cdk-cognito-s3-base#repo-family). This stack uses the Cognito user pool, writes MP4s into the private bucket, and needs `aws-cdk-dropbox` so the site can open them. The website calls it through `VIDEO_CONVERT_API_URL`.
 
 ## What this stack owns
 - S3 ingest bucket (`{id}-video-ingest`, retained)
@@ -18,11 +18,11 @@ Full map: [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893#
 
 ## What this stack imports (never creates or deletes)
 - Cognito User Pool — from `config.ts` (same family pool; no extra app client)
-- S3 private bucket — from `config.ts` (`Videos/` prefix only). Users open the MP4 through `dropbox-893`.
+- S3 private bucket — from `config.ts` (`Videos/` prefix only). Users open the MP4 through `aws-cdk-dropbox`.
 
 ## Personal deployment (dliv.com)
 - Stack: `VideoConvertStack-videoconvert893`
-- User Pool: same pool as dropbox-893
+- User Pool: same pool as aws-cdk-dropbox
 - Output bucket: `dliv-private-files` prefix `Videos/`
 
 ## Deploy
@@ -30,7 +30,7 @@ Full map: [cognito-s3-stack-893](https://github.com/ltm893/cognito-s3-stack-893#
 cd backend
 cp bin/config.example.ts bin/config.ts
 # set userPoolId and privateBucket
-# id comes from the sibling cognito-s3-stack-893/base/bin/config.ts
+# id comes from the sibling aws-cdk-cognito-s3-base/base/bin/config.ts
 ./scripts/deploy.sh
 ./scripts/ingest.sh "/Volumes/DVD Video Recording"
 ```
@@ -55,7 +55,7 @@ Presigned part URLs, `deploy.sh`, `ingest.sh`, and a real encode stay manual.
 
 ## Structure
 ```
-video-convert-893/
+aws-cdk-video-convert/
 ├── backend/
 │   ├── bin/app.ts
 │   ├── bin/config.ts            ← gitignored

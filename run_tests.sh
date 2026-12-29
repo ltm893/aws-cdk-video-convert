@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_tests.sh — unit tests for video-convert-893. No AWS, no ffmpeg, no deploy.
+# run_tests.sh — unit tests for aws-cdk-video-convert. No AWS, no ffmpeg, no deploy.
 # Usage: ./run_tests.sh
 
 set -uo pipefail
@@ -39,7 +39,7 @@ install_lambda_deps "$SCRIPT_DIR/backend/lambda/startJob"
 install_lambda_deps "$SCRIPT_DIR/backend/lambda/uploadApi"
 
 echo ""
-echo -e "${BOLD}${CYAN}video-convert-893 tests${RESET}"
+echo -e "${BOLD}${CYAN}aws-cdk-video-convert tests${RESET}"
 separator
 echo "  Node:    $(node --version)"
 echo "  Python:  $(python3 --version)"

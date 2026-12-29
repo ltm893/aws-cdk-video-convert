@@ -1,6 +1,6 @@
 #!/bin/bash
 # backend/scripts/deploy.sh
-# Deploys the video-convert-893 CDK stack and writes video_convert_outputs.json.
+# Deploys the aws-cdk-video-convert CDK stack and writes video_convert_outputs.json.
 #
 # Idempotent:
 #   - API Gateway: checked by name, imports real logical ID if found
@@ -18,7 +18,7 @@ CONFIG_FILE="${BACKEND_DIR}/bin/config.ts"
 
 echo ""
 echo "╔══════════════════════════════════════════════╗"
-echo "║       video-convert-893 — Backend Deploy     ║"
+echo "║     aws-cdk-video-convert — Backend Deploy   ║"
 echo "╚══════════════════════════════════════════════╝"
 echo ""
 
@@ -32,14 +32,20 @@ fi
 config_field() {
   grep -E "^[[:space:]]+$2:" "$1" | head -1 | sed 's/.*"\([^"]*\)".*/\1/'
 }
-BASE_CONFIG="${BASE_CONFIG_PATH:-${REPO_ROOT}/../cognito-s3-stack-893/base/bin/config.ts}"
+if [ -n "${BASE_CONFIG_PATH:-}" ]; then
+  BASE_CONFIG="$BASE_CONFIG_PATH"
+elif [ -f "${REPO_ROOT}/../aws-cdk-cognito-s3-base/base/bin/config.ts" ]; then
+  BASE_CONFIG="${REPO_ROOT}/../aws-cdk-cognito-s3-base/base/bin/config.ts"
+else
+  BASE_CONFIG="${REPO_ROOT}/../cognito-s3-stack-893/base/bin/config.ts"
+fi
 LOCAL_ID=$(config_field "$CONFIG_FILE" id)
 if [ -n "$LOCAL_ID" ] && [ "$LOCAL_ID" != "your-id-here" ]; then
   CONFIG_ID="$LOCAL_ID"
   ID_FROM="this config.ts"
 else
   if [ ! -f "$BASE_CONFIG" ]; then
-    echo "  ❌ id comes from cognito-s3-stack-893/base/bin/config.ts."
+    echo "  ❌ id comes from aws-cdk-cognito-s3-base/base/bin/config.ts."
     echo "     Not found at: $BASE_CONFIG"
     echo "     Set BASE_CONFIG_PATH if that repo is not a sibling."
     exit 1
